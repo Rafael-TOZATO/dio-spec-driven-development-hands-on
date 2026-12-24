@@ -3,7 +3,7 @@ title: "Chemical Plant Zone Act 2"
 type: "Referência"
 sources:
   - id: sonic2-gameplay-observation
-    resource: "Sonic the Hedgehog 2 (1992), Chemical Plant Zone Act 2"
+    resource: repo://knowledge/sources/sonic-2-reference.md
 ---
 
 # Chemical Plant Zone Act 2
