@@ -13,13 +13,7 @@ export const GAME_TOPIC = {
 
 export type GameTopic = (typeof GAME_TOPIC)[keyof typeof GAME_TOPIC];
 
-export type AreaId =
-  | "yoshis-island"
-  | "donut-plains"
-  | "forest-of-illusion"
-  | "chocolate-island"
-  | "valley-of-bowser"
-  | "star-road";
+export type AreaId = string;
 
 export type ExitKind = "normal" | "secret" | "keyhole";
 

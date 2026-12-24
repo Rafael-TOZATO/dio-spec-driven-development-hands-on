@@ -5,8 +5,8 @@ import { loadKnowledge } from "../../infrastructure/knowledge/knowledge-loader.j
 import { ProgressionAdvisorService } from "./progression-advisor.service.js";
 
 /**
- * O advisor de progressão: assina a telemetria e o perfil, consulta o
- * KnowledgeIndex (carregado da wiki no boot) e publica recomendações.
+ * O advisor consome a base indicada por GAME_SLUG. O contrato e o motor
+ * permanecem únicos; somente o KnowledgeIndex muda por jogo.
  */
 @Module({
   imports: [EventBusModule],
@@ -14,7 +14,7 @@ import { ProgressionAdvisorService } from "./progression-advisor.service.js";
     ProgressionAdvisorService,
     {
       provide: KNOWLEDGE_INDEX,
-      useValue: loadKnowledge("super-mario-world"),
+      useFactory: () => loadKnowledge(process.env.GAME_SLUG ?? "super-mario-world"),
     },
   ],
   exports: [ProgressionAdvisorService],
