@@ -20,6 +20,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run check:wiki
+      - name: Validar pacote Agensi
+        run: python3 scripts/validate-agensi-skill.py
 
   world-advisor:
     runs-on: ubuntu-latest
