@@ -4,6 +4,12 @@ Assistente de gameplay: **telemetria de gameplay → barramento de eventos → m
 
 > Curso: [Spec-Driven Development (DIO)](https://github.com/thpoiani/dio-spec-driven-development) · Slides desta aula: [Spec-Driven Development: da spec ao produto](https://thpoiani.github.io/dio-spec-driven-development-hands-on/).
 
+## Publicação web
+
+Slides publicados: [Game Copilot — apresentação](https://game-copilot-slides.vercel.app).
+
+A publicação é integrada ao branch `main`. O build de produção executa `npm run typecheck`, `npm test` e `npm run check:wiki` antes de publicar o diretório `slides/`. O registro de validação de 24/12/2026 está em [docs/validation/2026-12-24.md](./docs/validation/2026-12-24.md).
+
 ## Como executar
 
 Requisitos: **Node 22+**, npm e **Podman com `podman compose`** (broker MQTT na porta 1883).
