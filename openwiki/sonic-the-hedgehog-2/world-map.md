@@ -3,7 +3,7 @@ title: "Sonic the Hedgehog 2 — mapa de progressão"
 type: "Referência"
 sources:
   - id: sonic2-gameplay-observation
-    resource: "Sonic the Hedgehog 2 (1992), sequência de zonas, atos e chefes"
+    resource: repo://knowledge/sources/sonic-2-reference.md
 ---
 
 # Sonic the Hedgehog 2 — mapa de progressão
