@@ -14,7 +14,8 @@ Cada jogo tem uma pasta com o slug do título (`openwiki/<game-slug>/`), contend
 
 ## Estado atual
 
-- `super-mario-world/` — em construção (ingestão do detonado PC do Paulo + validação canônica via Super Mario Wiki).
+- `super-mario-world/` — base original.
+- `sonic-the-hedgehog-2/` — primeira fatia curada: Emerald Hill Zone e Chemical Plant Zone; escopo parcial explicitado no schema.
 
 ## Regras de conteúdo (obrigatórias)
 
