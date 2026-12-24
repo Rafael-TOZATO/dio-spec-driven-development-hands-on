@@ -3,7 +3,7 @@ title: "Dr. Robotnik"
 type: "Referência"
 sources:
   - id: sonic2-gameplay-observation
-    resource: "Sonic the Hedgehog 2 (1992), confrontos de chefe"
+    resource: repo://knowledge/sources/sonic-2-reference.md
 ---
 
 # Dr. Robotnik
