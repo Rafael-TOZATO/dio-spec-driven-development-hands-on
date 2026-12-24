@@ -65,7 +65,7 @@ export class ProgressionAdvisorService {
       type: event.type,
       ts: event.ts,
       data: event.data,
-    });
+    }, this.index);
     this.states.set(event.sessionId, next);
     this.publishIfNew(
       next,
