@@ -6,7 +6,7 @@ Assistente de gameplay: a telemetria do jogo atravessa um barramento de eventos,
 
 | Documento | O que define |
 |---|---|
-| [SCOPE.md](./SCOPE.md) | Escopo, tese, as 13 decisões registradas, non-goals, estágios e checklist |
+| [SCOPE.md](./SCOPE.md) | Escopo, tese, as decisões registradas, non-goals, estágios e checklist |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Componentes, contratos (eventos, perfis), base de conhecimento, fitas de demo, testes |
 
 Em conflito entre código e documentos, **os documentos vencem** — e devem ser atualizados se uma decisão mudar (decisões são do Thiago; registre na tabela do SCOPE.md §4).
@@ -22,7 +22,7 @@ Em conflito entre código e documentos, **os documentos vencem** — e devem ser
 - [x] **Etapa 06 — concluída** (`v0.6`): upgrade NestJS 11 → 12 (ESM-only, Standard Schema) — a observabilidade nativa (`@nestjs/observe`) fica disponível para quando o projeto precisar
 - [x] **Etapa 07 — concluída** (`v0.7`): transporte MQTT real (Issue #35, ticket #36) — EMQX 5 via podman compose, `MqttEventBus` sobre `@nestjs/microservices` (QoS 1 + `drain`), `npm run demo` com observador MQTTX; `@nestjs/event-emitter` removido do runtime, testes com double do contrato — ver [ADR-0001](./docs/adr/0001-mqtt-emqx.md)
 - [x] **Etapa 08 — concluída** (`v0.8`): `WorldAdvisor` em Python (Issue #38, tickets #39/#40) — agente separado assinando só `game/profile_changed`, retrieval MCP da prosa da wiki, LangChain/OpenRouter com structured output, publicação com evidência real e falha fechada; ver ADR-0002.
-- [x] **Etapa 09 — implementação no fork**: Sonic the Hedgehog 2 como segundo jogo; wiki parcial, seletor de jogo, motor compartilhado e teste de integração — ver `docs/specs/sonic-2-multi-game.md` e ADR-0003. O upstream desabilitou Issues, portanto a spec/tickets desta etapa foram registrados em Markdown e no PR.
+- [ ] **Etapa 09 — PR aberto, validação pendente**: Sonic the Hedgehog 2 como segundo jogo; wiki parcial, seletor de jogo, motor compartilhado e teste de integração — ver `docs/specs/sonic-2-multi-game.md` e ADR-0003. O upstream desabilitou Issues, portanto a spec/tickets desta etapa foram registrados em Markdown e no PR.
 
 ## Fluxo de trabalho por etapa
 
