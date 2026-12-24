@@ -51,6 +51,7 @@ export function observeWorld(
       reason?: string;
     };
   },
+  index?: KnowledgeIndex,
 ): PlayerWorldState {
   const next: PlayerWorldState = { ...state };
   if (event.type === "game/telemetry/area_entered" && event.data.area) {
