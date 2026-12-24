@@ -3,7 +3,7 @@ title: "Emerald Hill Zone Act 1"
 type: "Referência"
 sources:
   - id: sonic2-gameplay-observation
-    resource: "Sonic the Hedgehog 2 (1992), Emerald Hill Zone Act 1"
+    resource: repo://knowledge/sources/sonic-2-reference.md
 ---
 
 # Emerald Hill Zone Act 1
