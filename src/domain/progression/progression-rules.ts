@@ -61,6 +61,10 @@ export function observeWorld(
     next.completedLevels = state.completedLevels.includes(level)
       ? state.completedLevels
       : [...state.completedLevels, level];
+    const completedKnowledgeLevel = index?.levels.find((item) => item.id === level);
+    if (completedKnowledgeLevel?.boss && !state.bossesDefeated.includes(level)) {
+      next.bossesDefeated = [...state.bossesDefeated, level];
+    }
     if (event.data.exit !== undefined && event.data.exit !== "normal") {
       next.secretExitsTaken = state.secretExitsTaken.includes(level)
         ? state.secretExitsTaken
