@@ -120,6 +120,6 @@ O transporte in-memory (`@nestjs/event-emitter`) foi removido; os testes usam um
 
 ## Como acompanhar
 
-- **Issues**: specs e tickets de cada estágio (issue-pai + sub-issues com dependências nativas) — labels `ready-for-agent` / `ready-for-human`.
+- **Issues**: o upstream desabilitou a criação de Issues neste fork. A spec e os tickets da evolução Sonic 2 estão em `docs/specs/sonic-2-multi-game.md`; o PR #1 registra a implementação.
 - **Pull Requests**: um PR por ticket, merged em ordem — os PRs merged são a evolução do projeto (as branches são removidas após o merge).
 - **Wiki**: `openwiki/` (OpenWiki, formato OKF) — as bases de conhecimento por jogo (Super Mario World e Sonic the Hedgehog 2).
