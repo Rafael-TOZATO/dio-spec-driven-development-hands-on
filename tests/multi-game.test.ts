@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadKnowledge } from "../src/infrastructure/knowledge/knowledge-loader.js";
+import { areasInOrder } from "../src/domain/knowledge/knowledge-index.js";
 import {
   emptyWorldState,
   nextGoalArea,
@@ -11,7 +12,7 @@ describe("Sonic 2 — integração multi-jogo", () => {
 
   it("carrega zonas, atos e chefe pelo knowledge-loader compartilhado", () => {
     expect(index.game).toBe("sonic-the-hedgehog-2");
-    expect(index.areas.map((area) => area.id)).toEqual([
+    expect(areasInOrder(index).map((area) => area.id)).toEqual([
       "emerald-hill-zone",
       "chemical-plant-zone",
     ]);
