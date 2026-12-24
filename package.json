@@ -23,11 +23,19 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@nestjs/testing": "^12.5.1",
     "@types/node": "^22.0.0",
-    "mqttx-cli": "^1.13.3",
+    "mqttx-cli": "^1.10.1",
     "tsx": "^4.19.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@faker-js/faker": "^10.6.0",
+    "@inquirer/prompts": "^10.0.2",
+    "@inquirer/editor": "^7.0.2",
+    "tmp": "^0.2.7",
+    "axios": "^1.23.0"
   }
 }
