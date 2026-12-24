@@ -26,7 +26,7 @@ export function emptyWorldState(
     completedLevels: [],
     secretExitsTaken: [],
     bossesDefeated: [],
-    currentArea: "yoshis-island",
+    currentArea: "",
   };
 }
 
@@ -83,7 +83,6 @@ export function nextGoalArea(
 ): { area: string; castle: KnowledgeLevel } | undefined {
   const order = [...index.areas].sort((a, b) => a.order - b.order);
   for (const area of order) {
-    if (area.id === "star-road") continue;
     const castle = index.levels.find(
       (level) =>
         level.area === area.id && level.boss && level.kind === "main",
@@ -115,7 +114,7 @@ export function progressionRecommendation(
         source: "progression-advisor" as AdvisorSource,
         profile: state.profile,
         message: `A saída normal de ${looped} não progride — o caminho é a saída secreta, que leva a ${secret.goesTo}.`,
-        evidence: { wikiPage: `openwiki/super-mario-world/levels/${looped}.md` },
+        evidence: { wikiPage: `openwiki/${index.game}/levels/${looped}.md` },
       };
     }
   }
@@ -133,7 +132,7 @@ export function progressionRecommendation(
         source: "progression-advisor" as AdvisorSource,
         profile: state.profile,
         message: `Boss em ${castle?.name ?? state.bossEngaged.level}: leve o ${powerUp.name} — ${powerUp.effect}.`,
-        evidence: { wikiPage: `openwiki/super-mario-world/power-ups/${powerUp.id}.md` },
+        evidence: { wikiPage: `openwiki/${index.game}/power-ups/${powerUp.id}.md` },
       };
     }
   }
@@ -144,8 +143,8 @@ export function progressionRecommendation(
     return {
       source: "progression-advisor" as AdvisorSource,
       profile: state.profile,
-      message: `Próximo objetivo: progredir na área ${goal.area} até o castelo ${goal.castle.name}.`,
-      evidence: { wikiPage: `openwiki/super-mario-world/areas/${goal.area}.md` },
+      message: `Próximo objetivo em ${index.game}: avançar em ${goal.area} até ${goal.castle.name}.`,
+      evidence: { wikiPage: `openwiki/${index.game}/areas/${goal.area}.md` },
     };
   }
   return undefined;
