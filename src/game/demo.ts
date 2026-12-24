@@ -24,7 +24,9 @@ const argValue = (key: string, fallback: string): string => {
     : found.split("=").slice(1).join("=");
 };
 
+const gameSlug = argValue("game", "super-mario-world");
 const fitaNome = argValue("fita", "casual");
+process.env.GAME_SLUG = gameSlug;
 const speed = Number(argValue("speed", "1"));
 
 async function demo(): Promise<void> {
@@ -41,12 +43,17 @@ async function demo(): Promise<void> {
   attachConsole(bus, (line) => console.log(line));
 
   const json = readFileSync(
-    new URL(`./fitas/${fitaNome}.json`, import.meta.url),
+    new URL(
+      gameSlug === "super-mario-world"
+        ? `./fitas/${fitaNome}.json`
+        : `./fitas/${gameSlug}/${fitaNome}.json`,
+      import.meta.url,
+    ),
     "utf8",
   );
   const fita = parseFita(json);
 
-  console.log(`▶ Game Copilot — fita "${fitaNome}" (speed ${speed}x)\n`);
+  console.log(`▶ Game Copilot — ${gameSlug} — fita "${fitaNome}" (speed ${speed}x)\n`);
   const observer: ChildProcess = await startMqttxObserver();
   try {
     await runPlaythrough(fita, bus, { speed });
