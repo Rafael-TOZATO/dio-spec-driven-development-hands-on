@@ -20,7 +20,7 @@ O comando sobe o EMQX, espera o MQTTX CLI confirmar a subscrição em `game/#`, 
 npm run demo
 ```
 
-Uma fita específica, acelerada (o recomendado para ver o loop do casual na Forest of Illusion):
+Uma fita específica de Super Mario World, acelerada:
 
 ```bash
 npm run demo -- fita=casual speed=2
@@ -32,6 +32,16 @@ O broker também pode ser controlado à parte:
 npm run broker:up     # podman compose up -d
 npm run broker:down   # podman compose down
 ```
+
+### Segundo jogo: Sonic the Hedgehog 2
+
+A arquitetura, o profiler e o motor de progressão são compartilhados. A base de conhecimento é selecionada pelo slug do jogo, sem duplicar regras.
+
+```bash
+npm run demo -- game=sonic-the-hedgehog-2 fita=casual speed=2
+```
+
+A primeira fatia da wiki cobre Emerald Hill Zone e Chemical Plant Zone. A fita simula a progressão pelos atos iniciais e a recomendação usa evidência em `openwiki/sonic-the-hedgehog-2/`. O conteúdo ainda não representa todos os níveis nem todas as rotas de Sonic 2.
 
 ### App Nest
 
@@ -55,7 +65,7 @@ npm run check:wiki   # valida o schema da wiki OpenWiki
 
 ### Wiki visual (grafo do conhecimento)
 
-A base de conhecimento (`openwiki/`) pode ser explorada como grafo interativo com leitor Markdown lado a lado:
+As bases de conhecimento de Super Mario World e Sonic the Hedgehog 2 (`openwiki/<game-slug>/`) podem ser exploradas como grafo interativo com leitor Markdown lado a lado:
 
 ```bash
 npm install -g openwiki   # CLI (uma vez; Node 22.22+)
@@ -77,7 +87,7 @@ openwiki visualize openwiki --export site/graph   # export estático (hospedáve
 | **EMQX + MQTTX CLI** | broker local sem credenciais (`compose.yaml`) e observador aberto automaticamente pela demo |
 | **PlayerProfiler** | infere o perfil (`casual`, `completionist`, `speedrunner`) pela agregação dos eventos com timestamps |
 | **ProgressionAdvisor** | gating (o loop da Forest of Illusion), power-up por contexto, objetivo da área — com `source` e `evidence` da wiki |
-| **knowledge-loader** | wiki OpenWiki (OKF) → `KnowledgeIndex`, fail fast por arquivo/campo |
+| **knowledge-loader** | wiki OpenWiki (OKF) → `KnowledgeIndex` selecionado por `GAME_SLUG`, fail fast por arquivo/campo |
 | **WorldAdvisor** | agente Python separado: assina `game/profile_changed`, lê a prosa da wiki via MCP e publica dica em pt-BR com `evidence.wikiPage` real — [como rodar](./agents/world-advisor/README.md) |
 | **Console UI** | imprime perfis e recomendações com a origem e a evidência |
 
@@ -100,6 +110,7 @@ O transporte in-memory (`@nestjs/event-emitter`) foi removido; os testes usam um
 
 | Documento | Conteúdo |
 |---|---|
+| [Spec Sonic 2](./docs/specs/sonic-2-multi-game.md) | Decisões, limites e tickets da evolução multi-jogo |
 | [SCOPE.md](./SCOPE.md) | Escopo, decisões, non-goals, estágios |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Arquitetura, componentes, contratos (eventos, perfis), fitas de demo |
 | [GLOSSARY.md](./GLOSSARY.md) | Vocabulário canônico e lista de *Avoid* (naming) |
@@ -111,4 +122,4 @@ O transporte in-memory (`@nestjs/event-emitter`) foi removido; os testes usam um
 
 - **Issues**: specs e tickets de cada estágio (issue-pai + sub-issues com dependências nativas) — labels `ready-for-agent` / `ready-for-human`.
 - **Pull Requests**: um PR por ticket, merged em ordem — os PRs merged são a evolução do projeto (as branches são removidas após o merge).
-- **Wiki**: `openwiki/` (OpenWiki, formato OKF) — a base de conhecimento do mundo do jogo (Super Mario World).
+- **Wiki**: `openwiki/` (OpenWiki, formato OKF) — as bases de conhecimento por jogo (Super Mario World e Sonic the Hedgehog 2).
