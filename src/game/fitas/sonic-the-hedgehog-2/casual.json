@@ -1,0 +1,12 @@
+{
+  "sessionId": "sonic2-casual-demo",
+  "entries": [
+    { "delayMs": 0, "topic": "game/telemetry/area_entered", "data": { "area": "emerald-hill-zone" } },
+    { "delayMs": 250, "topic": "game/telemetry/level_started", "data": { "level": "emerald-hill-zone-act-1" } },
+    { "delayMs": 500, "topic": "game/telemetry/level_completed", "data": { "level": "emerald-hill-zone-act-1", "exit": "normal", "durationMs": 48000 } },
+    { "delayMs": 250, "topic": "game/telemetry/level_started", "data": { "level": "emerald-hill-zone-act-2" } },
+    { "delayMs": 600, "topic": "game/telemetry/level_completed", "data": { "level": "emerald-hill-zone-act-2", "exit": "normal", "durationMs": 55000 } },
+    { "delayMs": 200, "topic": "game/telemetry/area_entered", "data": { "area": "chemical-plant-zone" } },
+    { "delayMs": 250, "topic": "game/telemetry/level_started", "data": { "level": "chemical-plant-zone-act-1" } }
+  ]
+}
