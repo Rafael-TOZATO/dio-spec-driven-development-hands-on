@@ -21,7 +21,8 @@ Esta wiki é a **base de conhecimento dos jogos** do Game Copilot: mundo, progre
 
 | Jogo | Pasta | Estado |
 |---|---|---|
-| Super Mario World | `super-mario-world/` | em construção — schema e mundo curado; entidades em ingestão |
+| Super Mario World | `super-mario-world/` | base original preservada |
+| Sonic the Hedgehog 2 | `sonic-the-hedgehog-2/` | primeira fatia: Emerald Hill Zone e Chemical Plant Zone |
 
 - **`super-mario-world/schema.md`** — os tipos de página (`area`, `level`, `switch-palace`, `power-up`, `boss`) e campos obrigatórios.
 - **`super-mario-world/world-map.md`** — áreas, gating (secret exits/keyholes/Switch Palaces), power-ups, bosses e fontes.
