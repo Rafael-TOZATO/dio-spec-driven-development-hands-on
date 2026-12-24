@@ -3,7 +3,7 @@ title: "Emerald Hill Zone"
 type: "Referência"
 sources:
   - id: sonic2-gameplay-observation
-    resource: "Sonic the Hedgehog 2 (1992), zona Emerald Hill"
+    resource: repo://knowledge/sources/sonic-2-reference.md
 ---
 
 # Emerald Hill Zone
