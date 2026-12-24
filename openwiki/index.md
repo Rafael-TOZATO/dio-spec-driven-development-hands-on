@@ -9,3 +9,4 @@ okf_version: "0.2"
 # Diretórios
 
 - [super-mario-world](super-mario-world/)
+- [sonic-the-hedgehog-2](sonic-the-hedgehog-2/)
