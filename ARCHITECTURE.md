@@ -254,3 +254,12 @@ Power-ups como "equipamento": **Cape Feather** (voo — ideal para castelos), **
 - **`MqttEventBus`**: ClientProxy falso verifica tópico, envelope, QoS 1, entrega local isolada e drenagem com ack.
 - **Contrato de eventos**: schema/tipo compartilhado — quebrar o payload quebra o build. A CI roda sem broker (`npm test` + `npm run typecheck` + `npm run check:wiki`).
 - **`world-advisor`**: suíte Python (`uv run pytest`) com fakes de MCP, LLM e barramento — sem broker, chave de API ou servidor MCP; job separado na CI.
+
+
+## 8. Seleção de jogo
+
+A aplicação carrega uma única base por execução. `AdvisorModule` resolve `GAME_SLUG` no momento da inicialização e injeta o `KnowledgeIndex` correspondente. O valor padrão é `super-mario-world`, preservando o comportamento anterior.
+
+A demo recebe `game=<slug>` e seleciona a fita em `src/game/fitas/<slug>/` para jogos adicionais. As fitas originais de Mario permanecem em `src/game/fitas/`. O contrato MQTT, o profiler e o ProgressionAdvisor são compartilhados; o conhecimento específico fica isolado em cada pasta OpenWiki.
+
+A primeira fatia de Sonic 2 inclui Emerald Hill Zone e Chemical Plant Zone. O mapa é parcial e declara explicitamente que não cobre todas as fases, rotas ou Chaos Emeralds.
