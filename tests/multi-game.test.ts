@@ -4,6 +4,7 @@ import { areasInOrder } from "../src/domain/knowledge/knowledge-index.js";
 import {
   emptyWorldState,
   nextGoalArea,
+  observeWorld,
   progressionRecommendation,
 } from "../src/domain/progression/progression-rules.js";
 
@@ -19,6 +20,18 @@ describe("Sonic 2 — integração multi-jogo", () => {
     expect(index.levels).toHaveLength(4);
     expect(index.levels.find((level) => level.id === "emerald-hill-zone-act-2")?.boss).toBe(true);
     expect(index.bosses[0]?.id).toBe("dr-robotnik");
+  });
+
+  it("avança para a próxima zona quando o ato de chefe é concluído", () => {
+    const state = emptyWorldState("sonic-session", "casual");
+    const afterBoss = observeWorld(state, {
+      type: "game/telemetry/level_completed",
+      ts: 1200,
+      data: { level: "emerald-hill-zone-act-2", exit: "normal" },
+    }, index);
+
+    expect(afterBoss.bossesDefeated).toContain("emerald-hill-zone-act-2");
+    expect(nextGoalArea(index, afterBoss)?.area).toBe("chemical-plant-zone");
   });
 
   it("usa o motor compartilhado e referencia a wiki do jogo selecionado", () => {
