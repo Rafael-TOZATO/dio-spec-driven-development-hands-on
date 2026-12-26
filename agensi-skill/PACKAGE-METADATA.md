@@ -2,6 +2,8 @@
 
 **Nome:** Game Copilot Architect
 
+**Versão do pacote:** 1.5.0
+
 **Resumo:** Projeta e valida sistemas de inteligência de gameplay com telemetria, contratos de eventos, profiling determinístico e recomendações explicáveis.
 
 **Descrição funcional:**
