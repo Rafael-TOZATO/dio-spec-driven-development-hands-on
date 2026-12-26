@@ -2,7 +2,7 @@
 name: game-copilot-architect
 description: Designs, implements and validates deterministic gameplay telemetry pipelines, event contracts, player profiling and evidence-backed progression recommendations in an existing game project.
 summary: Build and verify a gameplay intelligence layer from telemetry events to deterministic, explainable player recommendations.
-version: 1.0.0
+version: 1.5.0
 tags:
   - game-development
   - telemetry
