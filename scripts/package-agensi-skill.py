@@ -57,7 +57,7 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=REPO_ROOT / "dist" / "game-copilot-architect-1.0.0.zip",
+        default=REPO_ROOT / "dist" / "game-copilot-architect-1.5.0.zip",
         help="caminho do ZIP de distribuição",
     )
     args = parser.parse_args()
