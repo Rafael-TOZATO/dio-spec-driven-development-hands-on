@@ -19,7 +19,7 @@ Skill para agentes de desenvolvimento que precisam projetar, implementar e valid
 
 ## Instalação e uso
 
-Envie o ZIP desta pasta pelo Creator Dashboard da Agensi. O pacote deve conter a pasta `agensi-skill/` no nível raiz do ZIP ou, preferencialmente, os arquivos desta pasta diretamente na raiz.
+Envie o ZIP gerado pelo script de empacotamento pelo Creator Dashboard da Agensi. O arquivo SKILL.md deve estar diretamente na raiz do ZIP, acompanhado dos diretórios references/ e examples/ e dos arquivos de documentação incluídos.
 
 Após a aprovação, solicite ao agente: "Use Game Copilot Architect para revisar a telemetria e implementar um advisor determinístico neste projeto."
 
