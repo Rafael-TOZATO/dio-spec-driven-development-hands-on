@@ -22,6 +22,8 @@ jobs:
       - run: npm run check:wiki
       - name: Validar pacote Agensi
         run: python3 scripts/validate-agensi-skill.py
+      - name: Gerar ZIP de distribuição Agensi
+        run: python3 scripts/package-agensi-skill.py
 
   world-advisor:
     runs-on: ubuntu-latest
