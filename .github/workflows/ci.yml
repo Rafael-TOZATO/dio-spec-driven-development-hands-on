@@ -24,6 +24,13 @@ jobs:
         run: python3 scripts/validate-agensi-skill.py
       - name: Gerar ZIP de distribuição Agensi
         run: python3 scripts/package-agensi-skill.py
+      - name: Publicar artefato ZIP da Agensi
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-copilot-architect-1.5.0
+          path: dist/game-copilot-architect-1.5.0.zip
+          if-no-files-found: error
+          retention-days: 30
 
   world-advisor:
     runs-on: ubuntu-latest
